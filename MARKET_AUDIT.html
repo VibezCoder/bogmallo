@@ -10,13 +10,13 @@ main{max-width:860px;margin:0 auto;padding:24px 18px 60px}header{background:#ffc
 h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15}h2{margin:36px 0 12px;font-size:1.3rem;color:#00609f}
 table{width:100%;border-collapse:collapse;background:#fff}th,td{border-bottom:1px solid #d8d3c2;padding:10px;text-align:left;vertical-align:top}th{background:#0b0b0b;color:#ffc60a}
 li{margin-bottom:8px}a{color:#00609f;overflow-wrap:anywhere}code{overflow-wrap:anywhere}
-@media(max-width:560px){thead{display:none}tr,td{display:block}tr{border-bottom:3px solid #0b0b0b}td{border:0;padding:8px 10px}td+td{color:#555;font-size:14px}td+td::before{content:"How we saw it: ";font-weight:700}}
+@media(max-width:560px){thead{display:none}tr,td{display:block}tr{border-bottom:3px solid #0b0b0b}td{border:0;padding:8px 10px}td+td{color:#555;font-size:14px}td+td::before{content:"How we saw it: ";font-weight:700}table.k td+td::before{content:attr(data-h) ": "}}
 @media print{body{background:#fff}}</style>
 </head>
 <body>
 <main>
 <header><h1>Bogmallo Beach Resort: website review</h1></header>
-<p><strong>Property:</strong> Bogmallo Beach Resort, Bogmallo, Goa<br><strong>Site reviewed:</strong> <a href="https://www.bogmallobeachresort.com/">https://www.bogmallobeachresort.com/</a><br><strong>Date of checks:</strong> 26 December 2026<br><strong>Status:</strong> Independent design proposal. The hotel did not commission or approve it.</p>
+<p><strong>Property:</strong> Bogmallo Beach Resort, Bogmallo, Goa<br><strong>Site reviewed:</strong> <a href="https://www.bogmallobeachresort.com/">https://www.bogmallobeachresort.com/</a><br><strong>Date of checks:</strong> 26 December 2026 · Speed and page checks measured 28 December 2026<br><strong>Status:</strong> Independent design proposal. The hotel did not commission or approve it.<br><strong>Method and raw data:</strong> <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/audit-methodology.md">audit methodology</a> · <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/site-audits-2026-12-28/official/bogmallo.json">desktop JSON</a> · <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/site-audits-2026-12-28/official/bogmallo-mobile.json">phone JSON</a></p>
 <h2>1. In short</h2>
 <p>The hotel has a fact few beach resorts can match: the airport is barely 10 minutes away. The homepage does not give that time. A first-time visitor meets a warning box, then a picture and a booking form, and has to read on to learn that the airport is close.</p>
 <h2>2. What you already have going for you</h2>
@@ -29,13 +29,64 @@ li{margin-bottom:8px}a{color:#00609f;overflow-wrap:anywhere}code{overflow-wrap:a
 <p>All seen on the homepage on 26 December 2026, in Chrome at phone and desktop widths. These were emulated screens, not physical devices.</p>
 <table><thead><tr><th>What a guest sees</th><th>How we saw it</th></tr></thead><tbody><tr><td>The fraud warning covers the whole page on arrival. Its close button is very small, about 18 by 15 pixels.</td><td>Opened the page fresh at both widths and measured the button.</td></tr><tr><td>No travel time to the airport. The page says "a stone's throw away from a flight back home" and "near Dabolim airport".</td><td>Read the homepage text.</td></tr><tr><td>The events list still included 6, 12, 16, 17, 24 and 25 December, all past.</td><td>Read the "Unique Experiences" list.</td></tr><tr><td>"Wedding celebartion" is misspelt. The direct booking discount is "Valid till offer lasts", with no date or terms beside it.</td><td>Read the homepage text.</td></tr><tr><td>In the top bar, "+91 832 6729142 / 3" is two links. The second is only the single digit 3, which is easy to miss.</td><td>Listed the phone links in the page.</td></tr><tr><td>23 of 57 pictures have no text description, so a screen reader has nothing to say for them. Some may be decoration.</td><td>Counted the pictures in the page.</td></tr><tr><td>The page is heavy: about 6 MB and about 150 files in our visit, which matters on mobile data.</td><td>Counted what Chrome downloaded while we loaded and scrolled the page.</td></tr></tbody></table>
 <p><strong>For your developer.</strong> The browser reports a script error, "magnificPopup is not a function". We did not find anything visibly broken by it: a room photo and "Watch video" both opened in a pop-up. It is worth tidying, not urgent.</p>
-<h2>5. What the concept does differently, and why</h2>
+<h2>5. Speed and page weight, measured on 28 December 2026</h2>
+<p>One fresh visit per device in Chrome on one computer and connection, with an empty cache. Desktop window 1440 pixels wide; phone 390 pixels wide, identifying as an Android phone. This is a single lab measurement, not a real-phone or mobile-data test.</p>
+<table class="k"><thead><tr><th>Measure</th><th>Desktop</th><th>Phone</th></tr></thead><tbody>
+<tr><td>Amount downloaded</td><td data-h="Desktop">6,147 KB</td><td data-h="Phone">6,219 KB</td></tr>
+<tr><td>Files requested</td><td data-h="Desktop">137</td><td data-h="Phone">145</td></tr>
+<tr><td>First byte from the server (TTFB)</td><td data-h="Desktop">0.45 seconds</td><td data-h="Phone">0.28 seconds</td></tr>
+<tr><td>First content on screen (FCP)</td><td data-h="Desktop">0.9 seconds</td><td data-h="Phone">0.7 seconds</td></tr>
+<tr><td>Page ready (DOMContentLoaded)</td><td data-h="Desktop">3.1 seconds</td><td data-h="Phone">8.9 seconds</td></tr>
+<tr><td>Everything loaded (load)</td><td data-h="Desktop">9.1 seconds</td><td data-h="Phone">10.7 seconds</td></tr>
+<tr><td>Largest element shown (LCP)</td><td data-h="Desktop">0.9 seconds — the hero video</td><td data-h="Phone">10.7 seconds — an offers image, "Coming Soon Your Story"</td></tr>
+<tr><td>Page movement while loading (CLS)</td><td data-h="Desktop">0.001 (Google's "good" limit is 0.10)</td><td data-h="Phone">0.24</td></tr>
+<tr><td>Main-thread blocking (time past 50 ms per long task)</td><td data-h="Desktop">0.7 seconds across 14 tasks</td><td data-h="Phone">0.9 seconds across 14 tasks</td></tr>
+<tr><td>Main page file, unpacked</td><td data-h="Desktop">100 KB</td><td data-h="Phone">100 KB</td></tr>
+<tr><td>Sideways scrolling</td><td data-h="Desktop">None</td><td data-h="Phone">None</td></tr>
+</tbody></table>
+<ul>
+<li><strong>What makes it heavy:</strong> big unoptimised pictures, not scripts. The largest files are "conf-15.webp" (415 KB), "sea-view-chelet-main.webp" (311 KB), "premium-chelet-main.webp" (251 KB), "family-room-main.webp" (234 KB), a December offers image (203 KB) and "w05.jpg" (161 KB). Your page file is small (about 29 KB compressed) but the whole visit is 6.1 MB.</li>
+<li><strong>Pictures:</strong> 57 on the page. 23 have no text description (15 have no description at all, 8 have an empty one). None are set to load as you scroll, and 53 of 57 give no width and height.</li>
+<li><strong>Outside services:</strong> 28. The busiest are your booking engine's settings (25 requests), a reviews widget (9), Google, Microsoft Clarity, Tripadvisor and Meta.</li>
+<li><strong>On a phone:</strong> the 0.24 movement score and the 10.7-second wait for the offers picture come from late-loading offers and banners. The 26 December visit also found the full-screen fraud warning covering the page on arrival.</li>
+<li><strong>Script errors</strong> appeared at both widths: "magnificPopup is not a function" and "Error fetching script data". No visible breakage was linked to them on 26 December.</li>
+</ul>
+<p>For comparison, the concept page on Render (26 December build) measured 1,084 KB in 15 requests on desktop (LCP 1.4 s, CLS 0) and 1,085 KB in 15 requests on phone (LCP 0.4 s, CLS 0). The concept is one page, not a full replacement, and was measured on a different day and host, so this is an illustration rather than a like-for-like speed claim.</p>
+<h2>6. Search, accessibility and booking checks (28 December 2026)</h2>
+<table class="k"><thead><tr><th>Check</th><th>What we found</th></tr></thead><tbody>
+<tr><td>Search title</td><td data-h="What we found">"Bogmallo Beach Resort – 5-star hotel and luxury resort near Goa Airport" (71 characters). Clear, but long for search results.</td></tr>
+<tr><td>Description under the search link</td><td data-h="What we found">Present (150 characters), keyword-led.</td></tr>
+<tr><td>Canonical address and social cards</td><td data-h="What we found">Canonical address set to the official home page. No Open Graph or Twitter card tags, so shared links show a plain preview.</td></tr>
+<tr><td>Indexing and phone display</td><td data-h="What we found">Indexable, with large image previews allowed. Phone display set correctly (width follows the screen).</td></tr>
+<tr><td>Headings and structured data</td><td data-h="What we found">One H1, "An Exclusive Beachfront Paradise". 6 H2 and 47 H3 headings. No structured data for search engines (no Hotel or LodgingBusiness listing).</td></tr>
+<tr><td>Pictures</td><td data-h="What we found">57; 23 without text description; none load on scroll; 53 give no width and height.</td></tr>
+<tr><td>Booking and contact path</td><td data-h="What we found">Swiftbook booking link and five "Book Now" labels. On the phone page: four phone links (including the split "+91 832 6729142 / 3" pair), three email links and two WhatsApp links. One form and three embedded frames. Not submitted or tested.</td></tr>
+</tbody></table>
+<h2>7. Three comparable hotels</h2>
+<p>Chosen on 28 December 2026 for location and segment overlap. They are named for context only; we did not audit their websites and make no claim about their figures.</p>
+<table class="k"><thead><tr><th>Hotel</th><th>Where</th><th>Why it is comparable</th></tr></thead><tbody>
+<tr><td>Coconut Creek Resort</td><td data-h="Where">Bogmalo</td><td data-h="Why">Same village; beachfront leisure resort competing for the same airport-close stay.</td></tr>
+<tr><td>Stonewater Eco Resort</td><td data-h="Where">Bogmalo</td><td data-h="Why">Same village; upscale beach resort with leisure and event business.</td></tr>
+<tr><td>Heritage Village Resort &amp; Spa Goa</td><td data-h="Where">Cansaulim</td><td data-h="Why">Nearby upscale South Goa resort with wedding, spa and family leisure mix.</td></tr>
+</tbody></table>
+<h2>8. What the concept does differently, and why</h2>
 <ul><li><strong>Opens on the arrival.</strong> The first screen asks when your flight lands and shows what still fits that day. It turns the short drive into something a guest can picture.</li><li><strong>Answers late flights too.</strong> A landing at 23:30 gets an honest answer: bed, then the next morning.</li><li><strong>The plan is the menu.</strong> Each line opens to show the photo and the place: pool, spa, dining, water sports.</li><li><strong>Rooms side by side by size.</strong> All eight types, largest first, with bars drawn to scale.</li><li><strong>The warning stays without blocking.</strong> A slim line stays at the top, and a plain note beside booking tells guests to check the web address. In your own site the line would name your official address.</li><li><strong>Nothing to fill in.</strong> The concept takes no bookings and no guest details. Booking links go to your site.</li></ul>
 <p>The times on the board are suggestions based on daylight and meals. They are not your opening hours. The 45 minutes allowed to leave the airport is our assumption.</p>
-<h2>6. First five fixes, in order</h2>
-<ol><li><strong>Say "barely 10 minutes from Dabolim" at the top of the homepage.</strong> Your team can do this.</li><li><strong>Take past events off the list, correct "celebartion" and state the terms of the direct booking discount.</strong> Your team can do this.</li><li><strong>Replace the full-screen warning with a short line of text near the top and next to Book Now.</strong> If the box stays, give it a much larger close button. Your team may be able to do this in the site editor.</li><li><strong>Add a description to each meaningful photo.</strong> Your team can do this in the WordPress media library.</li><li><strong>Ask your developer to reduce the page weight, join the two phone numbers into clear separate links and fix the script error.</strong></li></ol>
-<h2>7. What we did not measure</h2>
-<ul><li>Loading speed scores, real iPhones or Android phones, or Safari.</li><li>The booking engine, enquiry forms, WhatsApp replies or email replies.</li><li>Pages other than the homepage and the About page.</li><li>Search rankings, visitor numbers, bookings or revenue. We make no claim about any of them.</li><li>A full accessibility review.</li></ul>
+<h2>9. First actions, scored by impact and effort</h2>
+<p>Impact (1–5) is the expected effect on discovery, conversion or trust. Effort (1–5) runs from a content edit the team can make today (1) to a vendor-led build (5). Score = Impact × (6 − Effort): 20–25 do first (next 30 days), 12–19 schedule (30–90 days), 11 or less later unless a dependency clears.</p>
+<table class="k"><thead><tr><th>#</th><th>Action</th><th>Impact</th><th>Effort</th><th>Score</th><th>Who</th></tr></thead><tbody>
+<tr><td>1</td><td data-h="Action">Say "barely 10 minutes from Dabolim" near the top of the homepage.</td><td data-h="Impact">4</td><td data-h="Effort">1</td><td data-h="Score">20 — do first</td><td data-h="Who">Your team</td></tr>
+<tr><td>2</td><td data-h="Action">Remove past events from the list, correct "Wedding celebartion" and state the terms of the direct booking discount.</td><td data-h="Impact">4</td><td data-h="Effort">1</td><td data-h="Score">20 — do first</td><td data-h="Who">Your team</td></tr>
+<tr><td>3</td><td data-h="Action">Replace the full-screen warning with a short line of text near the top and next to Book Now. If the box stays, give it a much larger close button.</td><td data-h="Impact">5</td><td data-h="Effort">2</td><td data-h="Score">20 — do first</td><td data-h="Who">Your team, or site editor</td></tr>
+<tr><td>4</td><td data-h="Action">Compress the six heaviest pictures (0.16–0.42 MB each), let pictures below the first screen load as you scroll, and give pictures width and height.</td><td data-h="Impact">5</td><td data-h="Effort">2</td><td data-h="Score">20 — do first</td><td data-h="Who">Website vendor</td></tr>
+<tr><td>5</td><td data-h="Action">Join the two phone numbers into clear separate links ("+91 832 6729142 / 3" is currently two links, the second only the digit 3).</td><td data-h="Impact">3</td><td data-h="Effort">1</td><td data-h="Score">15 — schedule</td><td data-h="Who">Your team or developer</td></tr>
+<tr><td>6</td><td data-h="Action">Add a text description to the 23 of 57 pictures without one.</td><td data-h="Impact">3</td><td data-h="Effort">2</td><td data-h="Score">12 — schedule</td><td data-h="Who">Your team, in the WordPress media library</td></tr>
+<tr><td>7</td><td data-h="Action">Trim the 71-character search title; add social preview tags (Open Graph/Twitter) and Hotel structured data.</td><td data-h="Impact">3</td><td data-h="Effort">2</td><td data-h="Score">12 — schedule</td><td data-h="Who">Website vendor</td></tr>
+<tr><td>8</td><td data-h="Action">Fix the "magnificPopup" script error and clear the stale December event artwork.</td><td data-h="Impact">2</td><td data-h="Effort">2</td><td data-h="Score">8 — later</td><td data-h="Who">Website vendor</td></tr>
+<tr><td>9</td><td data-h="Action">Sample twelve months of guest reviews for recurring themes and reply consistently.</td><td data-h="Impact">3</td><td data-h="Effort">3</td><td data-h="Score">9 — later</td><td data-h="Who">Your team</td></tr>
+</tbody></table>
+<h2>10. What we did not measure</h2>
+<ul><li>Real iPhones or Android phones, mobile data, Safari or Firefox. The phone check is an emulated Chrome screen.</li><li>Speed on a second visit or at another time of day; the 28 December figures are one lab snapshot per device.</li><li>The booking engine, enquiry forms, WhatsApp replies or email replies.</li><li>Pages other than the homepage and the About page.</li><li>Search rankings, visitor numbers, bookings or revenue. We make no claim about any of them.</li><li>A full accessibility review.</li></ul>
 <h2>To confirm before any of the concept is used</h2>
 <ul><li>The room count of 175, as some other listings give different figures.</li><li>Which photo shows which room and dining place. See <code>PHOTO_SOURCES.md</code>.</li><li>Permission to use the photographs, which belong to the hotel.</li></ul>
 <p><em>Independent design proposal. Not the official website of Bogmallo Beach Resort.</em></p>
